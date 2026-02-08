@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computer Hardware & Accessories Hub</title>
+    <style>
+      #particleTrail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+      /* 初始隐藏+位移 */
+.hardware-card {
+  /* 保留原有样式，新增以下两行 */
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.6s ease-out;
+}
+/* 滑入显示样式 */
+.hardware-card.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+          'Helvetica Neue', sans-serif;
+      }
+/* 网易云外链播放器样式，匹配原有cyber-audio布局 */
+.netease-cyber-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  border-radius: 4px;
+  box-shadow: 0 0 8px var(--blue-glow), 0 0 16px var(--pink-glow);
+}
+.netease-cyber-player:hover {
+  opacity: 1;
+}
+      /* 赛博朋克核心配色+强化发光参数，增大发光范围和亮度 */
+      :root {
+        --cyber-blue: #00f3ff;
+        --cyber-pink: #ff1493;
+        --blue-glow: rgba(0, 243, 255, 1);
+        --pink-glow: rgba(255, 20, 147, 1);
+        --dark-bg: #050210;
+        --card-bg: #0d0620;
+        /* 强化全局发光效果，像素值增大，发光范围更广 */
+        --border-glow: 0 0 15px var(--blue-glow), 0 0 30px var(--pink-glow),
+          0 0 45px var(--blue-glow);
+        --text-glow: 0 0 8px var(--blue-glow), 0 0 16px var(--pink-glow),
+          0 0 24px var(--blue-glow);
+      }
+/* 赛博朋克加载层容器 */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--dark-bg);
+  z-index: 99999; /* 最高层级，覆盖所有内容 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* 加载文字样式 */
+.loading-text {
+  color: var(--cyber-blue);
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  text-shadow: var(--text-glow);
+  margin-bottom: 2rem;
+  animation: loadingPulse 1.5s ease-in-out infinite alternate;
+}
+
+/* 加载进度条（电路扫描效果） */
+.loading-bar {
+  width: 300px;
+  height: 4px;
+  background-color: rgba(0, 243, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--cyber-pink);
+  box-shadow: 0 0 10px var(--pink-glow);
+}
+
+/* 进度条扫描动画 */
+.loading-bar::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--cyber-blue), var(--cyber-pink), transparent);
+  animation: loadingScan 2s linear infinite;
+}
+
+/* 加载数字跳动动画 */
+.loading-digit {
+  color: var(--cyber-pink);
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  letter-spacing: 2px;
+  animation: digitJump 0.5s ease-in-out infinite alternate;
+}
+
+/* 加载动画关键帧 */
+@keyframes loadingPulse {
+  from { text-shadow: 0 0 10px var(--blue-glow), 0 0 20px var(--pink-glow); }
+  to { text-shadow: 0 0 20px var(--blue-glow), 0 0 40px var(--pink-glow), 0 0 60px var(--blue-glow); }
+}
+
+@keyframes loadingScan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes digitJump {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+/* 加载完成后隐藏样式 */
+.loading-screen.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+      
+      /* 背景样式 */
+      body {
+        background-color: var(--dark-bg);
+        color: #ffffff;
+        background-image: linear-gradient(
+            rgba(5, 2, 16, 0.92),
+            rgba(5, 2, 16, 0.92)
+          ),
+          url('https://img.shetu66.com/2024/03/14/171034878241929917.png?x-oss-process=image/resize,h_900/format,webp'),
+          repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(0, 243, 255, 0.15) 2px,
+            rgba(0, 243, 255, 0.15) 3px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 2px,
+            rgba(255, 20, 147, 0.15) 2px,
+            rgba(255, 20, 147, 0.15) 3px
+          );
+        background-size: 100% 100%, cover, 30px 30px, 30px 30px;
+        background-position: center, center, center, center;
+        background-repeat: no-repeat, no-repeat, repeat, repeat;
+        min-height: 100vh;
+        background-attachment: fixed;
+      }
+
+      /* 头部样式 */
+      header {
+        background: linear-gradient(135deg, #0d0620 0%, #050210 100%);
+        padding: 3rem 0;
+        text-align: center;
+        box-shadow: var(--border-glow);
+        border-bottom: 3px solid;
+        border-image: linear-gradient(
+            90deg,
+            var(--cyber-blue),
+            var(--cyber-pink),
+            var(--cyber-blue)
+          )
+          1;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cyber-blue),
+          transparent
+        );
+        animation: scanLine 2.5s linear infinite;
+      }
+
+      header h1 {
+        font-size: 3.2rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        text-shadow: var(--text-glow);
+        animation: glowPulse 2s ease-in-out infinite alternate;
+        margin-bottom: 0.8rem;
+      }
+
+      .sub-title {
+        color: var(--cyber-pink);
+        font-size: 1.4rem;
+        text-shadow: var(--text-glow);
+        margin-bottom: 0.6rem;
+        letter-spacing: 2px;
+        animation: glowPulse 2.8s ease-in-out infinite alternate;
+      }
+
+      .school-info {
+        color: #e0e0ff;
+        font-size: 1.2rem;
+        text-shadow: 0 0 5px var(--blue-glow);
+        animation: glowPulse 3.2s ease-in-out infinite alternate;
+      }
+
+      /* ========== 修复：合并导航栏样式，保留吸顶效果 ========== */
+      nav {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid;
+        border-image: linear-gradient(
+            90deg,
+            transparent,
+            var(--cyber-pink),
+            transparent
+          )
+          1;
+        box-shadow: 0 0 10px var(--pink-glow);
+        /* 吸顶核心属性，无冲突覆盖 */
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        overflow: hidden;
+      }
+
+      /* 主流星光效 */
+      nav::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cyber-blue),
+          var(--cyber-pink),
+          transparent
+        );
+        filter: blur(6px);
+        opacity: 0;
+        animation: meteorShine 3s linear infinite;
+        z-index: 1;
+      }
+
+      /* 次级流星效果 */
+      nav::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200px;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cyber-pink),
+          var(--cyber-blue),
+          transparent
+        );
+        filter: blur(8px);
+        opacity: 0;
+        animation: meteorShineAlt 5s linear 3s infinite;
+        z-index: 1;
+      }
+
+      /* 导航容器样式，保证层级高于流星 */
+      .nav-container {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        color: #ffffff;
+        text-decoration: none;
+        padding: 1.2rem 1.5rem;
+        display: inline-block;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+        text-shadow: 0 0 4px var(--blue-glow);
+        animation: textFloat 4s ease-in-out infinite alternate;
+      }
+
+      nav a:nth-child(1) { animation-delay: 0s; }
+      nav a:nth-child(2) { animation-delay: 0.3s; }
+      nav a:nth-child(3) { animation-delay: 0.6s; }
+      nav a:nth-child(4) { animation-delay: 0.9s; }
+      nav a:nth-child(5) { animation-delay: 1.2s; }
+      nav a:nth-child(6) { animation-delay: 1.5s; }
+      nav a:nth-child(7) { animation-delay: 1.8s; }
+      nav a:nth-child(8) { animation-delay: 2.1s; }
+      nav a:nth-child(9) { animation-delay: 2.4s; }
+
+      nav a:hover {
+        background-color: rgba(0, 243, 255, 0.1);
+        color: var(--cyber-blue);
+        border-image: linear-gradient(90deg, var(--cyber-blue), var(--cyber-pink)) 1;
+        text-shadow: var(--text-glow);
+        transform: translateY(-2px);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+      }
+
+      /* 内容模块通用样式 */
+      .section {
+        background-color: var(--card-bg);
+        border-radius: 8px;
+        border: 1px solid;
+        border-image: linear-gradient(
+            45deg,
+            var(--cyber-pink),
+            var(--cyber-blue),
+            var(--cyber-pink)
+          )
+          1;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        box-shadow: 0 0 8px var(--blue-glow);
+      }
+
+      .section:hover {
+        box-shadow: var(--border-glow);
+        transform: translateY(-5px);
+      }
+
+      .section h2 {
+        color: var(--cyber-blue);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid;
+        border-image: linear-gradient(
+            90deg,
+            var(--cyber-blue),
+            var(--cyber-pink),
+            transparent
+          )
+          1;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-shadow: var(--text-glow);
+        animation: glowPulse 2.5s ease-in-out infinite alternate;
+      }
+
+      /* 网格布局 */
+      .hardware-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 1.5rem;
+      }
+
+      /* 卡片样式 */
+      .hardware-card {
+        background-color: #120828;
+        border: 1px solid;
+        border-image: linear-gradient(135deg, var(--cyber-pink), transparent) 1;
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        box-shadow: 0 0 5px var(--pink-glow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hardware-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        border-top: 2px solid var(--cyber-blue);
+        border-right: 2px solid var(--cyber-pink);
+        border-radius: 0 8px 0 50%;
+      }
+
+      .hardware-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--border-glow);
+  background-color: rgba(0, 243, 255, 0.05);
+  /* 新增电流边框动画 */
+  border-image: linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink), var(--cyber-blue)) 1;
+  animation: borderCurrent 1.5s linear infinite;
+}
+/* 电流边框动画关键帧 */
+@keyframes borderCurrent {
+  0% { border-image-source: linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink), var(--cyber-blue)); }
+  50% { border-image-source: linear-gradient(135deg, var(--cyber-pink), var(--cyber-blue), var(--cyber-pink)); }
+  100% { border-image-source: linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink), var(--cyber-blue)); }
+}
+
+      .hardware-card h3 {
+        color: var(--cyber-pink);
+        margin-bottom: 1rem;
+        text-shadow: var(--text-glow);
+        animation: glowPulse 3s ease-in-out infinite alternate;
+      }
+
+      .hardware-card ul {
+        list-style: disc;
+        padding-left: 1.5rem;
+        line-height: 1.8;
+        color: #e0e0ff;
+        text-shadow: 0 0 2px var(--blue-glow);
+      }
+
+      .card-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        border: 2px solid var(--cyber-blue);
+        box-shadow: 0 0 8px var(--blue-glow);
+        transition: all 0.3s ease;
+      }
+
+      .card-img:hover {
+        box-shadow: 0 0 15px var(--blue-glow), 0 0 25px var(--pink-glow);
+        transform: scale(1.03);
+      }
+
+      /* 团队头像样式 */
+      .member-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        border: 2px solid var(--cyber-blue);
+        box-shadow: 0 0 8px var(--blue-glow);
+        object-fit: cover;
+        display: block;
+      }
+
+      .member-role {
+        color: var(--cyber-blue);
+        font-weight: 600;
+        margin: 0.5rem 0;
+        text-shadow: 0 0 3px var(--blue-glow);
+      }
+
+      .member-desc {
+        color: #e0e0ff;
+        line-height: 1.6;
+        text-shadow: 0 0 2px var(--blue-glow);
+      }
+
+      /* 装饰图样式 */
+      .decor-cyber-img {
+        position: fixed;
+        width: 70px;
+        opacity: 0.6;
+        z-index: 5;
+        animation: glowPulse 3s infinite alternate;
+        pointer-events: none;
+      }
+
+      /* 音频控件样式 */
+      .cyber-audio {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 260px;
+        height: 32px;
+        z-index: 100;
+        opacity: 0.8;
+        transition: opacity 0.3s ease;
+      }
+
+      .cyber-audio:hover {
+        opacity: 1;
+      }
+
+      audio::-webkit-media-controls-panel {
+        background-color: var(--card-bg);
+        border: 1px solid var(--cyber-blue);
+        box-shadow: var(--border-glow);
+      }
+
+      /* 结论模块 */
+      .conclusion {
+        background: linear-gradient(135deg, #120828 0%, #050210 100%);
+        border: 2px solid;
+        border-image: linear-gradient(90deg, var(--cyber-blue), var(--cyber-pink)) 1;
+        text-align: center;
+        padding: 3rem 2rem;
+        border-radius: 10px;
+        box-shadow: var(--border-glow);
+      }
+
+      .conclusion p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-top: 1rem;
+        text-shadow: 0 0 5px var(--blue-glow);
+      }
+
+      /* 页脚样式 */
+      footer {
+        background-color: #050210;
+        border-top: 2px solid;
+        border-image: linear-gradient(
+            90deg,
+            var(--cyber-pink),
+            var(--cyber-blue),
+            var(--cyber-pink)
+          )
+          1;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 3rem;
+        box-shadow: 0 0 12px var(--pink-glow);
+      }
+
+      /* ========== 修复：补充所有动画关键帧 ========== */
+      @keyframes glowPulse {
+       0% {
+    /* 初始状态：弱发光，打底氛围 */
+    text-shadow: 0 0 5px var(--blue-glow), 0 0 10px var(--pink-glow);
+  }
+  50% {
+    /* 中间状态：强发光，霓虹峰值亮度 */
+    text-shadow: 0 0 20px var(--blue-glow), 0 0 40px var(--pink-glow), 0 0 60px var(--blue-glow);
+  }
+  100% {
+    /* 结束状态：回落至弱发光，完成一次呼吸循环 */
+    text-shadow: 0 0 5px var(--blue-glow), 0 0 10px var(--pink-glow);
+  }
+}
+      @keyframes textFloat {
+        from { transform: translateY(0); }
+        to { transform: translateY(-3px); }
+      }
+
+      @keyframes scanLine {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+
+      /* 流星划过核心动画 */
+      @keyframes meteorShine {
+        0% { transform: translateX(-100%) skewX(-25deg); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(300%) skewX(-25deg); opacity: 0; }
+      }
+
+      /* 交错流星动画 */
+      @keyframes meteorShineAlt {
+        0% { transform: translateX(-100%) skewX(-25deg); opacity: 0; }
+        25% { opacity: 0.8; }
+        75% { opacity: 0.8; }
+        100% { transform: translateX(300%) skewX(-25deg); opacity: 0; }
+      }
+
+      /* 移动端适配 */
+      @media (max-width: 768px) {
+        .nav-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        nav a {
+          width: 100%;
+          text-align: center;
+          padding: 1rem;
+        }
+        .section { padding: 1.5rem; }
+        header h1 { font-size: 2.4rem; letter-spacing: 2px; }
+        .sub-title { font-size: 1.2rem; }
+        .school-info { font-size: 1rem; }
+      }
+      /* ========== 第三方视频弹窗核心样式 ========== */
+/* 弹窗遮罩层 */
+.cyber-video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 2, 16, 0.95); /* 深黑半透，贴合赛博风格 */
+  display: none; /* 默认隐藏 */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* 最高层级，覆盖所有内容 */
+  backdrop-filter: blur(10px); /* 背景模糊，增强沉浸感 */
+  padding: 1rem;
+}
+
+/* 弹窗内容容器 */
+.cyber-modal-content {
+  width: 90%;
+  max-width: 1000px;
+  aspect-ratio: 16/9; /* 固定16:9视频比例，避免变形 */
+  position: relative;
+  border: 3px solid;
+  border-image: linear-gradient(45deg, var(--cyber-blue), var(--cyber-pink)) 1;
+  box-shadow: 0 0 25px var(--blue-glow), 0 0 50px var(--pink-glow);
+  animation: cyberModalPop 0.4s ease-out forwards;
+  overflow: hidden;
+}
+
+/* 弹窗弹出动画（赛博风格缓动） */
+@keyframes cyberModalPop {
+  0% { transform: scale(0.9) rotate(1deg); opacity: 0; }
+  70% { transform: scale(1.02) rotate(-0.5deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* 视频容器（适配iframe） */
+.cyber-modal-video-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* 关闭按钮（赛博霓虹风格） */
+.cyber-close-btn {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--cyber-pink), var(--cyber-blue));
+  color: #050210;
+  border: none;
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--pink-glow);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+.cyber-close-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--blue-glow), 0 0 30px var(--pink-glow);
+}
+
+/* 播放按钮（赛博终端风格） */
+.cyber-play-btn {
+  margin-top: 1rem;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-pink));
+  color: #050210;
+  border: none;
+  border-radius: 2px; /* 直角更贴合赛博终端风格 */
+  font-family: 'Courier New', monospace; /* 等宽字体，匹配终端风格 */
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--blue-glow);
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+}
+.cyber-play-btn:hover {
+  box-shadow: 0 0 15px var(--blue-glow), 0 0 25px var(--pink-glow);
+  transform: translateY(-3px);
+}
+
+/* ========== 适配不同设备 ========== */
+/* 平板 */
+@media (max-width: 768px) {
+  .cyber-modal-content {
+    width: 95%;
+    max-width: none;
+    box-shadow: 0 0 15px var(--blue-glow);
+  }
+  .cyber-close-btn {
+    top: -15px;
+    right: -15px;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+  .cyber-play-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* 手机 */
+@media (max-width: 480px) {
+  .cyber-modal-content {
+    aspect-ratio: 9/16; /* 竖屏适配 */
+  }
+  .cyber-close-btn {
+    top: -10px;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+}
+
+/* 低性能设备（复用之前的性能检测类） */
+.perf-low .cyber-modal-content {
+  box-shadow: none; /* 关闭发光，减少渲染压力 */
+  border-width: 2px;
+}
+.perf-low .cyber-play-btn {
+  box-shadow: none;
+}
+    </style>
+  </head>
+  <body>
+    
+    <script>
+  // 监听滚动触发滑入
+  function checkScroll() {
+    const cards = document.querySelectorAll('.hardware-card');
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      // 卡片进入视口80%时显示
+      if (cardTop < windowHeight * 0.8) {
+        card.classList.add('show');
+      }
+    });
+  }
+  // 初始加载+滚动时触发
+  window.addEventListener('load', checkScroll);
+  window.addEventListener('scroll', checkScroll);
+</script>
+    <!-- 赛博朋克加载动画层 -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-text">Loading System</div>
+  <div class="loading-bar"></div>
+  <div class="loading-digit">99.9999999999999%</div>
+</div>
+    <!-- 自定义霓虹鼠标 -->
+<div class="custom-cursor" id="customCursor"></div>
+    <header>
+      <h1>Computer Hardware & Accessories</h1>
+      <p class="sub-title">
+        GGGP6243: LEARNING PRODUCTION AND TECHNO-ENTREPRENEURSHIP
+      </p>
+      <p class="school-info">Universiti Kebangsaan Malaysia (UKM)</p>
+    </header>
+
+    <nav>
+      <div class="nav-container">
+        <a href="#team">Our Team</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#input">Input Devices</a>
+        <a href="#output">Output Devices</a>
+        <a href="#processing">Processing Components</a>
+        <a href="#storage">Storage Devices</a>
+        <a href="#cooling">Cooling Systems</a>
+        <a href="#connectivity">Connectivity Accessories</a>
+        <a href="#conclusion">Conclusion</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <section id="team" class="section">
+        <h2>Our Group Members & Mentor</h2>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <img
+              src="https://wx3.sinaimg.cn/large/008gjoHEly4gqs3rexjl8g30go09e4qq.gif"
+              alt="Project Mentor"
+              class="member-avatar"
+            />
+            <h3>Project LECTURER</h3>
+            <p class="member-role">LT. COL. ASSOC. PROF MOHD JASMY BIN ABD RAHMAN </p>
+            <p class="member-desc">
+              Provide professional guidance on hardware knowledge, project
+              structure and tech-entrepreneurship theory.
+            </p>
+          </div>
+          <div class="hardware-card">
+            <img
+              src="http://gambarpel.ukm.my/images/P161178.jpg"
+              alt="Member 1"
+              class="member-avatar"
+            />
+            <h3>Member 01</h3>
+            <p class="member-role">HE SHUHUI P161178</p>
+            <p class="member-desc">
+              A university teacher from Yunnan Province, China.Graduated with a major in Thai language.
+            </p>
+          </div>
+          <div class="hardware-card">
+            <img
+              src="http://gambarpel.ukm.my/images/P160527.jpg"
+              alt="Member 2"
+              class="member-avatar"
+            />
+            <h3>Member 02</h3>
+            <p class="member-role">SHAO NAN P160527</p>
+            <p class="member-desc">
+              a university instructor from Shandong Province, China, with a research and teaching focus on public administration.
+            </p>
+          </div>
+          <div class="hardware-card">
+            <img
+              src="http://gambarpel.ukm.my/images/P160512.jpg"
+              alt="Member 3"
+              class="member-avatar"
+            />
+            <h3>Member 03</h3>
+            <p class="member-role">AMAL M.M.ABUWARDA P160512</p>
+            <p class="member-desc">
+             A secondary stage English teacher with a Bachelor's in English Language & Literature.From Palestine.
+            </p>
+          </div>
+          <div class="hardware-card">
+            <img
+              src="http://gambarpel.ukm.my/images/P161262.jpg"
+              alt="Member 4"
+              class="member-avatar"
+            />
+            <h3>Member 04</h3>
+            <p class="member-role">XIE YUE P161262</p>
+            <p class="member-desc">
+              High School Teacher and Subject Head, Dual Bachelor's Degrees in Law and Arts.From Zhejiang Province, China.
+            </p>
+          </div>
+          <div class="hardware-card">
+            <img
+              src="http://gambarpel.ukm.my/images/P160515.jpg"
+              alt="Member 5"
+              class="member-avatar"
+            />
+            <h3>Member 05</h3>
+            <p class="member-role">NI DAN P160515</p>
+            <p class="member-desc">
+              A junior high school math teacher from Shandong, China.
+            </p>
+          </div>
+        </div>
+      </section>
+ <!-- 赛博风格播放按钮 -->
+ <button class="cyber-play-btn" id="playYoutubeBtn">
+  <span>▶</span> Watch the video (YouTube)
+</button>
+      <section id="introduction" class="section">
+        <h2>Introduction to Computer Hardware</h2>
+        <p>
+          Computer hardware refers to the physical components of a computer system, serving as the foundational carrier for all functional implementations. It primarily supports four core functions: input, processing, storage, and output, and acts as the performance backbone for various computing devices such as gaming setups and office computers.
+          Common hardware includes motherboards, Central Processing Units (CPUs), Random-Access Memory (RAM), Solid-State Drives (SSDs), and specialized input/output devices tailored for gaming and office scenarios—all working together to ensure efficient device operation and a smooth user experience.
+        </p>
+        <p>
+          Key examples include motherboard, CPU, RAM, SSD, and various
+          input/output devices tailored for gaming.
+        </p>
+      </section>
+
+      <section id="input" class="section">
+        <h2>Input Devices</h2>
+        <p>
+          Input devices act as the "bridge" between users and computers, responsible for accurately transmitting human commands or external data to computers. They ensure timely operation responses and precise control, making them key to enhancing usability.
+        </p>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <h3>Keyboard</h3>
+            <img
+              src="https://pic.rmb.bdstatic.com/bjh/250304/dump/c46aa83b9a83897c3b96d926245b446f.jpeg"
+              alt="Mechanical Gaming Keyboard"
+              class="card-img"
+            />
+            <ul>
+              <li>Available in mechanical (with RGB backlighting for clear tactile feedback)</li>
+              <li>wireless mechanical (low-latency, cable-free)</li>
+              <li>Ergonomic gaming keyboards (long-session comfort，curved to fit hand contours for long-term use variants, catering to gaming, office, and other needs)</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Mouse & Touchpads</h3>
+            <img
+              src="https://imgcache.dealmoon.com/thumbimg.dealmoon.com/dealmoon/4fe/7c4/767/0efe0b62eec7f27bd2c808b.jpg_600_0_3_b115.jpg"
+              alt="Gaming Mouse"
+              class="card-img"
+            />
+            <ul>
+              <li>Gaming mice feature high DPI (for precise positioning) and programmable buttons</li>
+              <li>wireless gaming mice prioritize zero-latency transmission</li>
+              <li>precision touchpads are designed for laptops, supporting multi-finger gestures</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Voice & Visual Input</h3>
+            <img
+              src="https://img2.baidu.com/it/u=1026760369,1142249471&fm=253&fmt=auto&app=138&f=JPEG?w=660&h=500"
+              alt="Gaming Microphone"
+              class="card-img"
+            />
+            <ul>
+              <li>Gaming microphones include noise-cancellation for clear voice communication</li>
+              <li>smart assistants enable voice command control</li>
+              <li>4K webcams support both live streaming and facial recognition, expanding interaction possibilities</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 剩余内容保持不变，已完整保留 -->
+      <section id="output" class="section">
+        <h2>Output Devices</h2>
+        <p>
+     Output devices convert processed data from computers into visual or auditory formats for users, delivering immersive experiences through high-quality visual and audio presentation.
+        </p>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <h3>Monitors</h3>
+            <img
+              src="https://qcloud.dpfile.com/pc/3QgxwDgLzYJSlu5OIimiwJnab1gY9ZOTywUTBikoYVav-GHOx_pUinGa_Fy-bwpn.jpg"
+              alt="Gaming Monitor"
+              class="card-img"
+            />
+            <ul>
+              <li>4K/8K gaming monitors (high refresh rate，smooth, no motion blur)</li>
+              <li>Curved gaming monitors (immersive viewing，widened field of view for enhanced immersion)</li>
+              <li>Touch gaming monitors (direct screen interaction)suitable for gaming, design, and more</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Speakers & Headsets</h3>
+            <img
+              src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.alicdn.com%2Fi4%2F3025221266%2FO1CN01aWdiAW1LDs15pmGZU_%21%213025221266.jpg&refer=http%3A%2F%2Fimg.alicdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto&sec=1772905962&t=3206ffee5e29bf9886d737d7827a7115"
+              alt="Gaming Headset"
+              class="card-img"
+            />
+            <ul>
+              <li>Gaming headphones support 7.1 surround sound (for accurate audio positioning)</li>
+              <li>Dolby Atmos systems create 3D spatial audio</li>
+              <li>wireless gaming speakers offer low-latency transmission, balancing sound quality and convenience</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Printers & Peripherals</h3>
+            <img
+              src="https://img14.360buyimg.com/pop/jfs/t1/115437/8/24787/124264/62a0a7e8Ea4da1836/d9e25dd8b43808c9.jpg"
+              alt="3D Printer"
+              class="card-img"
+            />
+            <ul>
+              <li>3D printers customize gaming accessories and models </li>
+              <li>wireless inkjet printers handle daily document printing</li>
+              <li> laser printers specialize in high-speed, high-volume output for batch printing tasks</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="processing" class="section">
+        <h2>Processing Components</h2>
+        <p>
+         Processing components serve as the "core brain" of computers, determining operational speed and performance limits. They interpret commands and process data, critical for supporting complex computations and high-load tasks.
+        </p>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <h3>CPU (Central Processing Unit)</h3>
+            <img
+              src="https://n.sinaimg.cn/spider20241231/212/w1518h1094/20241231/514e-e2061742c9e15bbab33bf29a76954aa7.png"
+              alt="Gaming CPU"
+              class="card-img"
+            />
+            <ul>
+              <li>Multi-core models (Intel i9, AMD Ryzen 9) handle multitasking</li>
+              <li> high-clock-speed designs ensure smooth operation</li>
+              <li>select models support overclocking for further</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>GPU (Graphics Processing Unit)</h3>
+            <img
+              src="https://img1.baidu.com/it/u=3422988275,323423429&fm=253&fmt=auto&app=138&f=PNG?w=889&h=500"
+              alt="Gaming GPU"
+              class="card-img"
+            />
+            <ul>
+              <li>NVIDIA RTX 40 series, AMD Radeon 7000</li>
+              <li>Ray tracing support (for realistic lighting effects)</li>
+              <li>high VRAM (16GB+) ensures smooth 4K/8K high-resolution performance</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>RAM & Motherboard</h3>
+            <img
+              src="https://image.made-in-china.com/226f3j00QKtWDfsEJMqB/PC-Motherboard-RAM-2GB-HD-VGA-Lvds-WiFi-3G-4G-SIM-2rtl-Gigabit-LAN-Motherboards-6COM-1lpt-Internal-VGA-Industrial-Motherboard.jpg"
+              alt="DDR5 RAM & Motherboard"
+              class="card-img"
+            />
+            <ul>
+              <li>RAM: DDR5 (fast temporary storage)
+                with high-bandwidth designs boosting data transfer speeds</li>
+              <li>Gaming motherboards (RGB, expansion slots)</li>
+              <li>Overclocking support (performance tuning)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="storage" class="section">
+        <h2>Storage Devices</h2>
+        <p>
+      Storage devices handle temporary and long-term data storage, balancing speed and capacity through different storage media to ensure data security and fast access.
+        </p>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <h3>Primary Storage</h3>
+            <img
+              src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.alicdn.com%2Fimgextra%2Fi3%2F2120578130%2FO1CN014HVLWL29van1c4tJ9_%21%212120578130.jpg&refer=http%3A%2F%2Fimg.alicdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto&sec=1772906784&t=490ed9073d09debcea4192e62e7652eb"
+              alt="DDR5 RAM"
+              class="card-img"
+            />
+            <ul>
+              <li>DDR5-based "temporary workbenches" for CPU data processing</li>
+              <li>data is temporarily lost when power is off</li>
+              <li>high-capacity options (32GB/64GB) suit multitasking scenarios like gaming and design</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Secondary Storage</h3>
+            <img
+              src="https://gimg2.baidu.com/image_search/src=http%3A%2F%2Fimg.alicdn.com%2Fimgextra%2Fi1%2F163135888%2FO1CN0180bQZY1tMkqeHgIYh_%21%21163135888.jpg&refer=http%3A%2F%2Fimg.alicdn.com&app=2002&size=f9999,10000&q=a80&n=0&g=0n&fmt=auto&sec=1772906846&t=a66fad49524fa45aaa59cccb1520ee0f"
+              alt="NVMe SSD"
+              class="card-img"
+            />
+            <ul>
+              <li>NVMe SSDs (ultra-fast read/write speeds for reduced game/software load times)</li>
+              <li>Hard Disk Drives (HDDs, large-capacity, cost-effective for massive game libraries and file storage</li>
+              <li>Portable gaming SSDs (support plug-and-play for on-the-go use.)</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Cloud Storage</h3>
+            <img
+              src="https://t9.baidu.com/it/u=2577063561,2144831117&fm=193"
+              alt="Cloud Storage Server"
+              class="card-img"
+            />
+            <ul>
+              <li>Major platforms (Google Drive, OneDrive, AWS)</li>
+              <li>enable cross-device synchronization of game saves and secure data backup</li>
+              <li>preventing data loss from local storage failures.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="cooling" class="section">
+        <h2>Cooling Systems</h2>
+        <p>
+    Cooling systems act as "guardians" of hardware stability, controlling temperatures through active cooling to prevent performance throttling and hardware damage under high loads.
+        </p>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <h3>Air Cooling</h3>
+            <img
+              src="https://t13.baidu.com/it/u=3692264831,708460278&fm=224&app=112&f=JPEG?w=500&h=500"
+              alt="CPU Air Cooler"
+              class="card-img"
+            />
+            <ul>
+              <li>Gaming case fans (RGB-lit, high-airflow designs)</li>
+              <li>CPU/GPU heat sinks (made of efficient thermal materials for rapid heat transfer)</li>
+              <li>low-noise operation, ideal for quiet environments</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Liquid Cooling</h3>
+            <img
+              src="https://p1.itc.cn/images01/20210709/92caca86717f45eab12df1c18a127b45.jpeg"
+              alt="AIO Liquid Cooler"
+              class="card-img"
+            />
+            <ul>
+              <li>All-in-One (AIO) liquid coolers (easy to install, with RGB lighting)</li>
+              <li>custom water loops (for extreme overclocking, higher cooling efficiency)</li>
+              <li> balance high performance and low noise, suitable for high-end gaming rigs</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="connectivity" class="section">
+        <h2>Connectivity Accessories</h2>
+        <p>
+          Devices that enhance connectivity and expand gaming setups, ensuring
+          stable connections and versatile expansion options.Connectivity accessories expand device ports and optimize network connections, enhancing compatibility and flexibility through stable transmission and rich expansion capabilities.
+        </p>
+        <div class="hardware-grid">
+          <div class="hardware-card">
+            <h3>USB Devices</h3>
+            <img
+              src="https://img2.baidu.com/it/u=3773810819,725596969&fm=253&fmt=auto&app=120&f=JPEG?w=944&h=800"
+              alt="USB-C Hub"
+              class="card-img"
+            />
+            <ul>
+              <li>USB-C hubs (multi-port expansion for peripherals like keyboards, mice, and U-disks)</li>
+              <li>External gaming SSDs (high-speed data transfer)</li>
+              <li>docking stations (port expansion for laptops, supporting simultaneous multi-device connections)</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>Networking Accessories</h3>
+            <img
+              src="https://p26.toutiaoimg.com/origin/tos-cn-i-qvj2lq49k0/fdf4aaa58a884a13aa2652821f060981"
+              alt="Gaming Router"
+              class="card-img"
+            />
+            <ul>
+              <li>Gaming routers (low-latency for stable online gaming)</li>
+              <li>Ethernet adapters (wired connections to avoid wireless interference)</li>
+              <li>mesh network systems (extended coverage to eliminate signal dead zones)</li>
+            </ul>
+          </div>
+          <div class="hardware-card">
+            <h3>External Accessories</h3>
+            <img
+              src="https://img.shetu66.com/2024/02/11/170763363968197426.png?x-oss-process=image/resize,h_900/format,webp"
+              alt="External GPU"
+              class="card-img"
+            />
+            <ul>
+              <li>External GPUs (eGPUs, boosting laptop gaming performance)</li>
+              <li>portable gaming projectors (large-screen display)</li>
+              <li>wireless adapters (supporting Bluetooth 5.0 and Wi-Fi 6 for stable device connections)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="conclusion" class="section conclusion">
+        <h2>Key Takeaways</h2>
+        <p>
+         Computer hardware and accessories form the basis of immersive user experiences, supporting gaming, office work, design, and other scenarios through optimized performance, responsiveness, and compatibility.
+          Continuous upgrades in hardware technology (e.g., higher-performance CPUs, faster storage, more efficient cooling) drive devices toward "faster, more stable, and more versatile" capabilities, adapting to evolving software and usage scenarios.
+        </p>
+        <p>
+          Keeping up with hardware trends (e.g., DDR5 adoption, NVMe SSD price reductions, mainstream ray-tracing GPUs) helps balance current needs and future compatibility when selecting or upgrading devices, creating "long-lasting" and efficient computing systems.
+        </p>
+      </section>
+    </div>
+
+    <img
+      src="https://aisearch.cdn.bcebos.com/pic_create/2026-02-06/02/1fd4f6dc7f6d01c7.jpg"
+      alt="Cyber Decor"
+      class="decor-cyber-img"
+      style="bottom: 30px; left: 30px"
+    />
+    <img
+      src="https://aisearch.cdn.bcebos.com/pic_create/2026-02-06/02/1fd4f6dc7f6d01c7.jpg"
+      alt="Cyber Decor"
+      class="decor-cyber-img"
+      style="top: 200px; right: 20px"
+    />
+
+
+    <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=2030262673&auto=1&height=66"></iframe>
+    
+    <footer>
+      <p>
+        &copy; 2026 Computer Hardware & Accessories Hub | GGGP6243 UKM | For
+        Tech Learning & Entrepreneurship
+      </p>
+    </footer>
+    <!-- 粒子容器 -->
+<div id="particleTrail"></div>
+<script>
+
+  
+  const trailContainer = document.getElementById('particleTrail');
+  const colors = ['#00f3ff', '#ff1493', '#8a2be2']; // 赛博配色
+  let particles = [];
+
+  // 监听鼠标移动
+  document.addEventListener('mousemove', (e) => {
+    // 创建粒子
+    const particle = document.createElement('div');
+    particle.style.position = 'fixed';
+    particle.style.left = `${e.clientX - 5}px`;
+    particle.style.top = `${e.clientY - 5}px`;
+    particle.style.width = '10px';
+    particle.style.height = '10px';
+    particle.style.borderRadius = '50%';
+    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.opacity = '0.8';
+    particle.style.pointerEvents = 'none';
+    particle.style.zIndex = '1';
+    particle.style.transition = 'all 0.8s ease-out';
+
+    trailContainer.appendChild(particle);
+    particles.push(particle);
+
+    // 粒子消失+移除
+    setTimeout(() => {
+      particle.style.opacity = '0';
+      particle.style.transform = 'scale(0)';
+      setTimeout(() => {
+        particle.remove();
+        particles = particles.filter(p => p !== particle);
+      }, 800);
+    }, 10);
+  });
+</script>
+ <script>
+  // 获取加载层元素
+  const loadingScreen = document.getElementById('loadingScreen');
+
+  // 监听页面完全加载（包括图片、音频等资源）
+  window.addEventListener('load', () => {
+    // 延迟1秒隐藏（让用户看到加载动画，避免一闪而过）
+    setTimeout(() => {
+      loadingScreen.classList.add('hidden');
+    }, 1000);
+  });
+
+  // 兜底：若资源加载过慢，5秒后强制隐藏（避免加载层卡住）
+  setTimeout(() => {
+    loadingScreen.classList.add('hidden');
+  }, 5000);
+</script>
+    <!-- 赛博风格YouTube视频弹窗 -->
+<div class="cyber-video-modal" id="youtubeModal">
+  <div class="cyber-modal-content">
+    <!-- 关闭按钮 -->
+    <button class="cyber-close-btn" id="closeYoutubeModal">×</button>
+    <!-- YouTube视频嵌入容器（核心：用iframe加载） -->
+    <div class="cyber-modal-video-container">
+      <iframe 
+        id="youtubeIframe"
+        width="100%" 
+        height="100%" 
+        src="" <!-- 动态填充YouTube链接，初始为空 -->
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen
+        loading="lazy" <!-- 懒加载，提升性能 -->
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- 触发弹窗的按钮（可放在任意硬件卡片/内容区） -->
+<div class="hardware-card">
+  <h3>CPU (Central Processing Unit)</h3>
+ 
+</div>
+<script>
+  // ========== YouTube弹窗核心逻辑 ==========
+  // 1. 获取元素
+  const youtubeModal = document.getElementById('youtubeModal');
+  const playYoutubeBtn = document.getElementById('playYoutubeBtn');
+  const closeYoutubeModal = document.getElementById('closeYoutubeModal');
+  const youtubeIframe = document.getElementById('youtubeIframe');
+
+  // 2. 替换为你的YouTube视频ID（关键！）
+  // 示例：YouTube链接 https://www.youtube.com/watch?v=abc12345678 → ID是 abc12345678
+  const YOUTUBE_VIDEO_ID = "HB4I2CgkcCo";
+  // YouTube嵌入链接模板（带隐私增强模式，减少追踪）
+  const YOUTUBE_EMBED_URL = `https://www.youtube-nocookie.com/embed/HB4I2CgkcCo`;
+
+  // 3. 点击播放按钮 → 打开弹窗+加载视频
+  playYoutubeBtn.addEventListener('click', () => {
+    // 填充iframe的src，加载视频
+    youtubeIframe.src = YOUTUBE_EMBED_URL;
+    // 显示弹窗
+    youtubeModal.style.display = 'flex';
+    // 滚动锁定（避免背景滚动）
+    document.body.style.overflow = 'hidden';
+  });
+
+  // 4. 关闭弹窗逻辑（复用函数，避免重复代码）
+  function closeModal() {
+    // 隐藏弹窗
+    youtubeModal.style.display = 'none';
+    // 清空iframe src，停止视频播放+节省资源
+    youtubeIframe.src = '';
+    // 恢复滚动
+    document.body.style.overflow = 'auto';
+  }
+
+  // 点击关闭按钮
+  closeYoutubeModal.addEventListener('click', closeModal);
+
+  // 点击弹窗遮罩层（非内容区）关闭
+  youtubeModal.addEventListener('click', (e) => {
+    if (e.target === youtubeModal) {
+      closeModal();
+    }
+  });
+
+  // 按ESC键关闭
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && youtubeModal.style.display === 'flex') {
+      closeModal();
+    }
+  });
+
+  // ========== 性能优化：低性能设备简化 ==========
+  const perfLevel = document.documentElement.classList.contains('perf-low');
+  if (perfLevel) {
+    // 低性能设备禁用弹窗动画
+    youtubeModal.style.animation = 'none';
+    // 禁用背景模糊（高消耗）
+    youtubeModal.style.backdropFilter = 'none';
+  }
+</script>
+  </body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
